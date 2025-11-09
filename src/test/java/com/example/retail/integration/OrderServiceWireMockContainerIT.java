@@ -15,7 +15,7 @@ import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 @Testcontainers
-public class OrderServiceWireMockContainerIT {
+class OrderServiceWireMockContainerIT {
 
     @Container
     static WireMockContainer wiremock = new WireMockContainer("wiremock/wiremock:3.3.1");
@@ -51,6 +51,7 @@ public class OrderServiceWireMockContainerIT {
 
         // Assertions
         assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertNotNull(response.getBody());
         assertTrue(response.getBody().contains("Laptop"));
 
         // Verification
@@ -113,6 +114,7 @@ public class OrderServiceWireMockContainerIT {
 
         // Assertions
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
+        assertNotNull(response.getBody());
         assertTrue(response.getBody().contains("abc-001"));
 
         // *** FIXED VERIFICATION using equalToJson ***
